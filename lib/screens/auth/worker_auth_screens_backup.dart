@@ -52,8 +52,9 @@ class _RegisterWorkerScreenState extends State<RegisterWorkerScreen> {
         telefono: _telefonoController.text,
         contrasena: _contrasenaController.text,
         profesion: _profesionController.text,
-        experiencia: _experienciaController.text,
-        habilidades: habilidades,
+        dni: '12345678', // DNI temporal para demo
+        certificadoLaboral: 'No proporcionado', // Certificado temporal
+        certificadoAprobado: false, // Pendiente de aprobación
         latitud: -12.0462 + (DateTime.now().millisecond % 100) * 0.0001,
         longitud: -77.0369 + (DateTime.now().millisecond % 100) * 0.0001,
       );

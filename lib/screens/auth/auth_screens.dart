@@ -14,57 +14,120 @@ class SplashScreen extends StatelessWidget {
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Colors.blue, Colors.blueAccent],
+            colors: [Color(0xFF1976D2), Color(0xFF42A5F5)],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
         ),
-        child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(
-                Icons.work,
-                size: 80,
-                color: Colors.white,
+        child: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 32),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(24),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(100),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.2),
+                          blurRadius: 20,
+                          offset: const Offset(0, 8),
+                        ),
+                      ],
+                    ),
+                    child: const Icon(
+                      Icons.work_rounded,
+                      size: 80,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(height: 32),
+                  const Text(
+                    'ChambaPE',
+                    style: TextStyle(
+                      fontSize: 52,
+                      fontWeight: FontWeight.w900,
+                      color: Colors.white,
+                      letterSpacing: 1.2,
+                      shadows: [
+                        Shadow(
+                          color: Colors.black26,
+                          blurRadius: 10,
+                          offset: Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.2),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: const Text(
+                      'Conecta trabajadores con oportunidades',
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.white,
+                        fontWeight: FontWeight.w500,
+                        letterSpacing: 0.5,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  const SizedBox(height: 80),
+                  SizedBox(
+                    width: double.infinity,
+                    child: PrimaryButton(
+                      label: 'Soy Usuario',
+                      backgroundColor: Colors.white,
+                      textColor: const Color(0xFF1976D2),
+                      onPressed: () {
+                        Navigator.pushNamed(context, '/user-selection');
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  SizedBox(
+                    width: double.infinity,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: Colors.white, width: 2.5),
+                      ),
+                      child: ElevatedButton(
+                        onPressed: () {
+                          Navigator.pushNamed(context, '/worker-selection');
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.transparent,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 18),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          elevation: 0,
+                        ),
+                        child: const Text(
+                          'Soy Trabajador',
+                          style: TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 40),
+                ],
               ),
-              const SizedBox(height: 24),
-              const Text(
-                'ChambaPE',
-                style: TextStyle(
-                  fontSize: 48,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
-              ),
-              const SizedBox(height: 8),
-              const Text(
-                'Conecta trabajadores con oportunidades',
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.white70,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 64),
-              PrimaryButton(
-                label: 'Soy Usuario',
-                backgroundColor: Colors.white,
-                textColor: Colors.blue,
-                onPressed: () {
-                  Navigator.pushNamed(context, '/user-selection');
-                },
-              ),
-              const SizedBox(height: 16),
-              PrimaryButton(
-                label: 'Soy Trabajador',
-                backgroundColor: Colors.white,
-                textColor: Colors.blue,
-                onPressed: () {
-                  Navigator.pushNamed(context, '/worker-selection');
-                },
-              ),
-            ],
+            ),
           ),
         ),
       ),
@@ -74,34 +137,90 @@ class SplashScreen extends StatelessWidget {
 
 /// Selección de Login/Registro para Usuario
 class UserSelectionScreen extends StatelessWidget {
-  const UserSelectionScreen({Key? key}) : super(key: key);
+  const UserSelectionScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Usuario'),
+        title: const Text(
+          'Usuario',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
         backgroundColor: Colors.blue,
+        elevation: 0,
       ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            PrimaryButton(
-              label: 'Registrarse',
-              onPressed: () {
-                Navigator.pushNamed(context, '/register-user');
-              },
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Colors.blue.shade50, Colors.white],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ),
+        ),
+        child: SafeArea(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 32),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(28),
+                    decoration: BoxDecoration(
+                      color: Colors.blue.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(100),
+                    ),
+                    child: const Icon(
+                      Icons.person_rounded,
+                      size: 80,
+                      color: Colors.blue,
+                    ),
+                  ),
+                  const SizedBox(height: 32),
+                  const Text(
+                    'Bienvenido Usuario',
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black87,
+                      letterSpacing: 0.5,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Encuentra trabajadores calificados cerca de ti',
+                    style: TextStyle(
+                      fontSize: 15,
+                      color: Colors.grey.shade600,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 60),
+                  SizedBox(
+                    width: double.infinity,
+                    child: PrimaryButton(
+                      label: 'Registrarse',
+                      onPressed: () {
+                        Navigator.pushNamed(context, '/register-user');
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  SizedBox(
+                    width: double.infinity,
+                    child: PrimaryButton(
+                      label: 'Iniciar Sesión',
+                      backgroundColor: Colors.green,
+                      onPressed: () {
+                        Navigator.pushNamed(context, '/login-user');
+                      },
+                    ),
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: 16),
-            PrimaryButton(
-              label: 'Iniciar Sesión',
-              backgroundColor: Colors.green,
-              onPressed: () {
-                Navigator.pushNamed(context, '/login-user');
-              },
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -110,35 +229,91 @@ class UserSelectionScreen extends StatelessWidget {
 
 /// Selección de Login/Registro para Trabajador
 class WorkerSelectionScreen extends StatelessWidget {
-  const WorkerSelectionScreen({Key? key}) : super(key: key);
+  const WorkerSelectionScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Trabajador'),
+        title: const Text(
+          'Trabajador',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
         backgroundColor: Colors.orange,
+        elevation: 0,
       ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            PrimaryButton(
-              label: 'Registrarse',
-              backgroundColor: Colors.orange,
-              onPressed: () {
-                Navigator.pushNamed(context, '/register-worker');
-              },
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Colors.orange.shade50, Colors.white],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ),
+        ),
+        child: SafeArea(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 32),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(28),
+                    decoration: BoxDecoration(
+                      color: Colors.orange.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(100),
+                    ),
+                    child: const Icon(
+                      Icons.engineering_rounded,
+                      size: 80,
+                      color: Colors.orange,
+                    ),
+                  ),
+                  const SizedBox(height: 32),
+                  const Text(
+                    'Bienvenido Trabajador',
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black87,
+                      letterSpacing: 0.5,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Encuentra trabajos cerca de tu ubicación',
+                    style: TextStyle(
+                      fontSize: 15,
+                      color: Colors.grey.shade600,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 60),
+                  SizedBox(
+                    width: double.infinity,
+                    child: PrimaryButton(
+                      label: 'Registrarse',
+                      backgroundColor: Colors.orange,
+                      onPressed: () {
+                        Navigator.pushNamed(context, '/register-worker');
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  SizedBox(
+                    width: double.infinity,
+                    child: PrimaryButton(
+                      label: 'Iniciar Sesión',
+                      backgroundColor: Colors.deepOrange,
+                      onPressed: () {
+                        Navigator.pushNamed(context, '/login-worker');
+                      },
+                    ),
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: 16),
-            PrimaryButton(
-              label: 'Iniciar Sesión',
-              backgroundColor: Colors.deepOrange,
-              onPressed: () {
-                Navigator.pushNamed(context, '/login-worker');
-              },
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -147,7 +322,7 @@ class WorkerSelectionScreen extends StatelessWidget {
 
 /// Registro de Usuario
 class RegisterUserScreen extends StatefulWidget {
-  const RegisterUserScreen({Key? key}) : super(key: key);
+  const RegisterUserScreen({super.key});
 
   @override
   State<RegisterUserScreen> createState() => _RegisterUserScreenState();
@@ -202,9 +377,14 @@ class _RegisterUserScreenState extends State<RegisterUserScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.grey.shade50,
       appBar: AppBar(
-        title: const Text('Registrar Usuario'),
+        title: const Text(
+          'Registrar Usuario',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
         backgroundColor: Colors.blue,
+        elevation: 0,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
@@ -212,6 +392,20 @@ class _RegisterUserScreenState extends State<RegisterUserScreen> {
           key: _formKey,
           child: Column(
             children: [
+              const SizedBox(height: 20),
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.blue.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(100),
+                ),
+                child: const Icon(
+                  Icons.person_add_rounded,
+                  size: 50,
+                  color: Colors.blue,
+                ),
+              ),
+              const SizedBox(height: 32),
               CustomTextField(
                 label: 'Nombre Completo',
                 hint: 'Tu nombre',
@@ -256,14 +450,18 @@ class _RegisterUserScreenState extends State<RegisterUserScreen> {
                   return null;
                 },
               ),
-              const SizedBox(height: 32),
-              PrimaryButton(
-                label: 'Registrarse',
-                isLoading: _isLoading,
-                onPressed: () => _register(
-                  Provider.of<AuthService>(context, listen: false),
+              const SizedBox(height: 40),
+              SizedBox(
+                width: double.infinity,
+                child: PrimaryButton(
+                  label: 'Registrarse',
+                  isLoading: _isLoading,
+                  onPressed: () => _register(
+                    Provider.of<AuthService>(context, listen: false),
+                  ),
                 ),
               ),
+              const SizedBox(height: 20),
             ],
           ),
         ),
@@ -274,7 +472,7 @@ class _RegisterUserScreenState extends State<RegisterUserScreen> {
 
 /// Login de Usuario
 class LoginUserScreen extends StatefulWidget {
-  const LoginUserScreen({Key? key}) : super(key: key);
+  const LoginUserScreen({super.key});
 
   @override
   State<LoginUserScreen> createState() => _LoginUserScreenState();
@@ -317,21 +515,33 @@ class _LoginUserScreenState extends State<LoginUserScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.grey.shade50,
       appBar: AppBar(
-        title: const Text('Iniciar Sesión'),
+        title: const Text(
+          'Iniciar Sesión',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
         backgroundColor: Colors.blue,
+        elevation: 0,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
           children: [
             const SizedBox(height: 60),
-            const Icon(
-              Icons.person,
-              size: 80,
-              color: Colors.blue,
+            Container(
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(
+                color: Colors.blue.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(100),
+              ),
+              child: const Icon(
+                Icons.person_rounded,
+                size: 70,
+                color: Colors.blue,
+              ),
             ),
-            const SizedBox(height: 40),
+            const SizedBox(height: 48),
             CustomTextField(
               label: 'Email',
               hint: 'tu@email.com',
@@ -345,12 +555,15 @@ class _LoginUserScreenState extends State<LoginUserScreen> {
               controller: _contrasenaController,
               obscureText: true,
             ),
-            const SizedBox(height: 32),
-            PrimaryButton(
-              label: 'Iniciar Sesión',
-              isLoading: _isLoading,
-              onPressed: () => _login(
-                Provider.of<AuthService>(context, listen: false),
+            const SizedBox(height: 40),
+            SizedBox(
+              width: double.infinity,
+              child: PrimaryButton(
+                label: 'Iniciar Sesión',
+                isLoading: _isLoading,
+                onPressed: () => _login(
+                  Provider.of<AuthService>(context, listen: false),
+                ),
               ),
             ),
           ],
